@@ -1,8 +1,8 @@
 {
-  "version": "2.3.0",
+  "version": "2.6.2",
   "summary": {
     "title": "Gestion employes projets",
-    "owner": "",
+    "owner": "theo",
     "description": "Modèle de menaces STRIDE de l'application PHP/MySQL développée en cours de sécurisation (testée auparavant avec OWASP ZAP). Le champ « Score » de chaque menace contient la note DREAD moyenne sur 10.",
     "id": 0
   },
