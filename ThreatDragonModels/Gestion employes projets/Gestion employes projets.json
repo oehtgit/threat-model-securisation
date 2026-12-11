@@ -1,0 +1,1237 @@
+{
+  "version": "2.3.0",
+  "summary": {
+    "title": "Gestion employes projets",
+    "owner": "",
+    "description": "Modèle de menaces STRIDE de l'application PHP/MySQL développée en cours de sécurisation (testée auparavant avec OWASP ZAP). Le champ « Score » de chaque menace contient la note DREAD moyenne sur 10.",
+    "id": 0
+  },
+  "detail": {
+    "configuration": {
+      "renderMarkdown": true
+    },
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Flux de données principal",
+        "diagramType": "STRIDE",
+        "placeholder": "Diagramme STRIDE de l'application",
+        "description": "Navigateurs (employé, manager) → application PHP → base MySQL et fichier de configuration.",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.3.0",
+        "cells": [
+          {
+            "position": {
+              "x": 40,
+              "y": 110
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Employé\n(navigateur)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0e1cacc5-52b5-40ad-8be2-bca386c808cd"
+                },
+                {
+                  "group": "right",
+                  "id": "40c32aab-a921-49cd-8d26-b4bc21356397"
+                },
+                {
+                  "group": "bottom",
+                  "id": "28e491ba-cc55-4d75-b72f-7686ccb8691a"
+                },
+                {
+                  "group": "left",
+                  "id": "9ec9e824-28f6-4245-92e6-a7d599fc7c05"
+                }
+              ]
+            },
+            "id": "dcbb0bc5-decc-4286-bdc4-2c8817d89437",
+            "data": {
+              "name": "Employé\n(navigateur)",
+              "description": "Employé connecté avec le rôle « employee ». Ne doit voir que sa fiche et ses projets.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "type": "tm.Actor",
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 360
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Manager\n(navigateur)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "00cc4caf-591e-4c39-b217-3988c3141649"
+                },
+                {
+                  "group": "right",
+                  "id": "2a3fa156-f5b3-445b-bc55-52f3fbbb1069"
+                },
+                {
+                  "group": "bottom",
+                  "id": "211ca76f-e836-40c7-b2dc-7e30e42fd74f"
+                },
+                {
+                  "group": "left",
+                  "id": "91c47a5c-4178-41dc-8cbc-e27613f1576f"
+                }
+              ]
+            },
+            "id": "50613dc8-1c37-4ee2-a7ed-eb13178fe5bf",
+            "data": {
+              "name": "Manager\n(navigateur)",
+              "description": "Employé avec le rôle « manager ». Voit tous les employés, salaires et projets, et peut affecter un employé à un projet.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Mots de passe par défaut affichés sur la page de connexion",
+                  "type": "Spoofing",
+                  "description": "La page de connexion affiche les « comptes de démonstration » avec leurs mots de passe (E101 / manager123, E105 et E110 / employe123). N'importe quel visiteur peut donc se connecter en manager et voir les salaires de tout le monde.",
+                  "mitigation": "Retirer ce bloc de la page, changer tous les mots de passe par défaut et obliger l'utilisateur à choisir un nouveau mot de passe à sa première connexion.",
+                  "modelType": "STRIDE",
+                  "score": "9.2",
+                  "number": 1,
+                  "new": false,
+                  "id": "4450e26a-92b8-4789-a566-34e4fb25e62b"
+                }
+              ],
+              "hasOpenThreats": true,
+              "type": "tm.Actor",
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 390,
+              "y": 210
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "Application web PHP\n(index.php)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0df2d366-0e21-4b65-bba8-de17f3392926"
+                },
+                {
+                  "group": "right",
+                  "id": "94c99b82-f9af-4651-a55f-f686a6a45174"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0172ad8f-8fd7-4300-86c4-e7153b7dea3d"
+                },
+                {
+                  "group": "left",
+                  "id": "294d1fb3-be3d-4c0c-ab88-6b3efe780813"
+                }
+              ]
+            },
+            "id": "ea0a1a20-ef41-4b1d-91e1-989000ec5abf",
+            "data": {
+              "name": "Application web PHP\n(index.php)",
+              "description": "Site de gestion des employés et des projets, servi par Apache/PHP sous WAMP. Gère la connexion, la session, la recherche et l'affichage des fiches.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Attaque par force brute sur la connexion",
+                  "type": "Spoofing",
+                  "description": "Le formulaire de connexion n'a aucune limite de tentatives. Les identifiants se devinent facilement (E101, E105, E110…) et les mots de passe sont faibles : un script peut essayer des milliers de combinaisons.",
+                  "mitigation": "Bloquer temporairement le compte ou l'adresse IP après 5 échecs, ajouter un délai croissant entre les essais, journaliser les échecs et imposer des mots de passe robustes.",
+                  "modelType": "STRIDE",
+                  "score": "7.6",
+                  "number": 3,
+                  "new": false,
+                  "id": "438016dc-fffc-439e-9d0d-62219546638f"
+                },
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Fixation ou vol de session",
+                  "type": "Spoofing",
+                  "description": "Après la connexion, l'identifiant de session n'est pas régénéré (pas de session_regenerate_id) et le cookie n'a ni HttpOnly, ni Secure, ni SameSite. Un attaquant qui impose ou récupère cet identifiant peut se faire passer pour l'utilisateur.",
+                  "mitigation": "Appeler session_regenerate_id(true) juste après une connexion réussie, configurer le cookie (HttpOnly, Secure, SameSite=Strict) et faire expirer la session après une période d'inactivité.",
+                  "modelType": "STRIDE",
+                  "score": "5.0",
+                  "number": 4,
+                  "new": false,
+                  "id": "5e26a9d5-7d69-44c2-a9d3-88ed71d7b673"
+                },
+                {
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "title": "Injection SQL dans la recherche (trouvée avec OWASP ZAP)",
+                  "type": "Tampering",
+                  "description": "Dans l'ancienne version, le texte de la recherche (?search=) était concaténé dans la requête SQL. Le scan ZAP et des tests à la main l'ont confirmé : ' (erreur SQL), %' OR '1'='1 (contournement du filtre) et SLEEP(5) (injection en aveugle basée sur le temps). Note DREAD donnée pour la version vulnérable.",
+                  "mitigation": "Corrigé : requêtes préparées PDO avec paramètre lié (:term). La saisie est traitée comme une donnée et jamais comme du code SQL.",
+                  "modelType": "STRIDE",
+                  "score": "9.2",
+                  "number": 5,
+                  "new": false,
+                  "id": "0c052d6f-4dcf-4699-b50a-33a0c77a59fb"
+                },
+                {
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "title": "XSS réfléchi dans la recherche (trouvé avec OWASP ZAP)",
+                  "type": "Tampering",
+                  "description": "Dans l'ancienne version, le texte recherché était réaffiché sans encodage. Une charge comme <svg onload=alert(document.cookie)> s'exécutait dans le navigateur et permettait de voler le cookie de session. Note DREAD donnée pour la version vulnérable.",
+                  "mitigation": "Corrigé : htmlspecialchars(…, ENT_QUOTES) sur toutes les données affichées. À compléter par une politique CSP et un cookie HttpOnly.",
+                  "modelType": "STRIDE",
+                  "score": "7.8",
+                  "number": 6,
+                  "new": false,
+                  "id": "6ba8c8e1-0acf-488e-ab86-15a726bf455e"
+                },
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Requête intersite forgée (CSRF) sur le formulaire d'affectation",
+                  "type": "Tampering",
+                  "description": "Le formulaire d'affectation d'un employé à un projet, réservé au manager, est envoyé en POST sans jeton anti-CSRF. Dès que son traitement sera branché, une page piégée visitée par un manager connecté pourra envoyer cette requête à sa place.",
+                  "mitigation": "Ajouter un jeton aléatoire stocké en session et vérifié à chaque requête POST, et utiliser SameSite=Strict sur le cookie de session.",
+                  "modelType": "STRIDE",
+                  "score": "5.0",
+                  "number": 7,
+                  "new": false,
+                  "id": "a6ddf055-2ff4-4a5f-8f69-9fe8cb58a5e4"
+                },
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Aucune journalisation des actions",
+                  "type": "Repudiation",
+                  "description": "L'application n'enregistre ni les connexions (réussies ou échouées), ni les consultations de fiches (salaires, évaluations), ni les affectations. Un utilisateur peut nier avoir consulté ou modifié une donnée, et une attaque ne laisse presque aucune trace : Apache ne garde que les URL appelées.",
+                  "mitigation": "Créer un journal (date, identifiant, adresse IP, action, résultat) stocké à part, non modifiable par l'application, et le relire régulièrement.",
+                  "modelType": "STRIDE",
+                  "score": "6.8",
+                  "number": 8,
+                  "new": false,
+                  "id": "36f8dcc9-b765-4253-a99d-3b7c710bc4dd"
+                },
+                {
+                  "status": "Open",
+                  "severity": "Low",
+                  "title": "Messages d'erreur trop détaillés",
+                  "type": "Information disclosure",
+                  "description": "En cas d'échec de connexion à la base, config.php affiche le message technique de PDO, qui peut révéler l'hôte, la base ou le compte utilisé. Ce sont ce genre de messages qui ont aidé ZAP à détecter l'injection SQL.",
+                  "mitigation": "Afficher un message générique à l'utilisateur, écrire le détail dans le journal du serveur et désactiver display_errors en production.",
+                  "modelType": "STRIDE",
+                  "score": "3.8",
+                  "number": 9,
+                  "new": false,
+                  "id": "7e9d867c-e679-467b-84aa-5acf69ddf315"
+                },
+                {
+                  "status": "Open",
+                  "severity": "Low",
+                  "title": "Saturation par des recherches répétées",
+                  "type": "Denial of service",
+                  "description": "La recherche (LIKE '%…%') n'a pas de limite de longueur ni de fréquence. Un script qui l'appelle en boucle peut ralentir Apache et MySQL, qui tournent sur la même machine.",
+                  "mitigation": "Limiter le nombre de requêtes par session ou par IP, la longueur du texte recherché et le nombre de résultats (LIMIT).",
+                  "modelType": "STRIDE",
+                  "score": "3.8",
+                  "number": 10,
+                  "new": false,
+                  "id": "ab2567c1-4331-472b-8a83-33a48d326998"
+                },
+                {
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "title": "Accès d'un employé aux fiches des autres (IDOR)",
+                  "type": "Elevation of privilege",
+                  "description": "Un employé pourrait modifier l'URL (?emp=E101 ou ?proj=MAXI) pour voir la fiche, le salaire ou les projets d'un collègue.",
+                  "mitigation": "En place : le rôle est lu en base à la connexion et vérifié côté serveur. Un employé qui demande une autre fiche est renvoyé sur la sienne, et l'accès à un projet est vérifié dans la table poste.",
+                  "modelType": "STRIDE",
+                  "score": "6.4",
+                  "number": 11,
+                  "new": false,
+                  "id": "5af4e424-b6d1-4303-92d3-222a8a0b4994"
+                }
+              ],
+              "hasOpenThreats": true,
+              "type": "tm.Process"
+            }
+          },
+          {
+            "position": {
+              "x": 740,
+              "y": 130
+            },
+            "size": {
+              "width": 190,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Base MySQL\nentreprise_db"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ead913e0-5627-4cb3-a894-e33a83c365d2"
+                },
+                {
+                  "group": "right",
+                  "id": "3a1b1918-9ea8-405b-bff6-4f6aa7ffdd1b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "452a0e4f-b6fc-4bd5-bd6c-bb423d98a937"
+                },
+                {
+                  "group": "left",
+                  "id": "e9c38389-4e5e-4b3a-84cb-8ca4aff9f727"
+                }
+              ]
+            },
+            "id": "de0cf551-3cc6-41f7-8407-02e55b19d573",
+            "data": {
+              "name": "Base MySQL\nentreprise_db",
+              "description": "Tables emp, dept, proj et poste : noms, salaires, évaluations, rôles et mots de passe des employés. C'est le « joyau de la couronne » de l'application.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Mots de passe stockés en clair",
+                  "type": "Information disclosure",
+                  "description": "La colonne passwordEmp contient les mots de passe en clair, comparés avec ===. La moindre fuite de la base (injection SQL, sauvegarde, archive) donne directement tous les mots de passe.",
+                  "mitigation": "Stocker un hachage avec password_hash() (bcrypt ou Argon2) et vérifier avec password_verify(), puis migrer les comptes existants.",
+                  "modelType": "STRIDE",
+                  "score": "7.0",
+                  "number": 12,
+                  "new": false,
+                  "id": "89be4957-9375-43ba-b484-617ed1bf5927"
+                },
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Connexion à MySQL avec le compte root sans mot de passe",
+                  "type": "Elevation of privilege",
+                  "description": "L'application se connecte à MySQL avec le compte root, qui n'a pas de mot de passe. Si une injection SQL réapparaît, l'attaquant obtient tous les droits sur toutes les bases du serveur (suppression de tables, lecture d'autres bases).",
+                  "mitigation": "Créer un compte MySQL dédié avec seulement les droits nécessaires sur entreprise_db (SELECT, et INSERT/UPDATE sur poste), et donner un mot de passe fort au compte root.",
+                  "modelType": "STRIDE",
+                  "score": "7.4",
+                  "number": 13,
+                  "new": false,
+                  "id": "e3ab03f3-c69a-4ef4-a471-5915d1f4398d"
+                }
+              ],
+              "hasOpenThreats": true,
+              "type": "tm.Store",
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 740,
+              "y": 380
+            },
+            "size": {
+              "width": 190,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "config.php\n(identifiants BDD)"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "77525bbb-bb03-4606-83d1-b4201f751095"
+                },
+                {
+                  "group": "right",
+                  "id": "8644d71a-c13a-4954-90c4-41c2b55800ee"
+                },
+                {
+                  "group": "bottom",
+                  "id": "66c0c53f-d87f-4e47-843d-bfcf46d6cb70"
+                },
+                {
+                  "group": "left",
+                  "id": "1e8d51f5-c92d-4752-86c8-f4fe15d4dfc7"
+                }
+              ]
+            },
+            "id": "a502e311-1291-47d6-a20b-a0917c481f7d",
+            "data": {
+              "name": "config.php\n(identifiants BDD)",
+              "description": "Fichier de configuration qui contient l'hôte, le nom de la base et le compte MySQL utilisé par l'application.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Archive du site accessible depuis le web",
+                  "type": "Information disclosure",
+                  "description": "Le fichier securisation.zip se trouve à la racine du serveur web (c:\\wamp64\\www). Tout le monde peut le télécharger à l'adresse /securisation.zip. Il contient config.php et install.sql, donc le code, le compte de la base et les mots de passe par défaut.",
+                  "mitigation": "Supprimer les archives et sauvegardes de la racine web, placer config.php en dehors du dossier public et désactiver le listing des répertoires.",
+                  "modelType": "STRIDE",
+                  "score": "8.2",
+                  "number": 14,
+                  "new": false,
+                  "id": "b86c3ca4-7f53-4d1e-827f-e8326ade8edf"
+                }
+              ],
+              "hasOpenThreats": true,
+              "type": "tm.Store",
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null,
+                "sourceMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 6,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "HTTP : connexion,\nrecherche, fiches",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP : connexion,\nrecherche, fiches",
+              "description": "Formulaire de connexion (POST), recherche (?search=), consultation (?emp=, ?proj=) et pages HTML renvoyées.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Identifiants et cookie de session transmis en clair (HTTP)",
+                  "type": "Information disclosure",
+                  "description": "Le site est servi en HTTP. Le mot de passe saisi à la connexion et le cookie de session circulent en clair : sur un réseau partagé (Wi-Fi), quelqu'un peut les intercepter avec un proxy ou un analyseur réseau. Le flux du manager est concerné de la même façon.",
+                  "mitigation": "Passer le site en HTTPS (certificat TLS), rediriger HTTP vers HTTPS, activer HSTS et donner l'attribut Secure au cookie de session.",
+                  "modelType": "STRIDE",
+                  "score": "7.0",
+                  "number": 2,
+                  "new": false,
+                  "id": "a11e8655-37ba-457f-bd3b-5b1553647144"
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "7d3fdc32-034b-42c0-9928-64cf9592dc71",
+            "source": {
+              "cell": "dcbb0bc5-decc-4286-bdc4-2c8817d89437"
+            },
+            "target": {
+              "cell": "ea0a1a20-ef41-4b1d-91e1-989000ec5abf"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null,
+                "sourceMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 7,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "HTTP : idem +\naffectation",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP : idem +\naffectation",
+              "description": "Mêmes échanges que l'employé, plus le formulaire d'affectation d'un employé à un projet (POST).",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "512b49d8-519c-4f14-9a08-007e4ea366f7",
+            "source": {
+              "cell": "50613dc8-1c37-4ee2-a7ed-eb13178fe5bf"
+            },
+            "target": {
+              "cell": "ea0a1a20-ef41-4b1d-91e1-989000ec5abf"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null,
+                "sourceMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 8,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Requêtes SQL (PDO)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Requêtes SQL (PDO)",
+              "description": "Requêtes préparées PDO vers MySQL, en local (localhost).",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "MySQL (TCP 3306)",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "b894cead-18ff-4c11-9565-0489822e15fd",
+            "source": {
+              "cell": "ea0a1a20-ef41-4b1d-91e1-989000ec5abf"
+            },
+            "target": {
+              "cell": "de0cf551-3cc6-41f7-8407-02e55b19d573"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 9,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Lecture des\nidentifiants",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Lecture des\nidentifiants",
+              "description": "index.php inclut config.php pour ouvrir la connexion PDO.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Fichier local",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "ca8765af-ce12-4a4c-bb9e-6ff654d8fe22",
+            "source": {
+              "cell": "a502e311-1291-47d6-a20b-a0917c481f7d"
+            },
+            "target": {
+              "cell": "ea0a1a20-ef41-4b1d-91e1-989000ec5abf"
+            }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "attrs": {
+              "line": {
+                "targetMarker": "",
+                "sourceMarker": ""
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 0,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Utilisateurs / serveur web",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  },
+                  "text": {
+                    "text": "Utilisateurs / serveur web"
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Utilisateurs / serveur web",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            },
+            "id": "159ba6e9-84ac-43fb-9c97-5edcd9dad7ab",
+            "source": {
+              "x": 300,
+              "y": 30
+            },
+            "target": {
+              "x": 300,
+              "y": 520
+            },
+            "vertices": [
+              {
+                "x": 275,
+                "y": 275
+              }
+            ]
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "attrs": {
+              "line": {
+                "targetMarker": "",
+                "sourceMarker": ""
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 0,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Application / données",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  },
+                  "text": {
+                    "text": "Application / données"
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Application / données",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            },
+            "id": "3f1e84e6-80e5-4ad0-bbbc-7ab16536ecaf",
+            "source": {
+              "x": 650,
+              "y": 30
+            },
+            "target": {
+              "x": 650,
+              "y": 520
+            },
+            "vertices": [
+              {
+                "x": 675,
+                "y": 275
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 14
+  }
+}
