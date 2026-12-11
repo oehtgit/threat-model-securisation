@@ -19,8 +19,164 @@
         "placeholder": "Diagramme STRIDE de l'application",
         "description": "Navigateurs (employé, manager) → application PHP → base MySQL et fichier de configuration.",
         "thumbnail": "./public/content/images/thumbnail.stride.jpg",
-        "version": "2.3.0",
+        "version": "2.6.2",
         "cells": [
+          {
+            "shape": "trust-boundary-curve",
+            "attrs": {
+              "line": {
+                "targetMarker": "",
+                "sourceMarker": ""
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 0,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Utilisateurs / serveur web",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Délimitations de confiance"
+                  },
+                  "labelText": {
+                    "text": "Utilisateurs / serveur web",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  },
+                  "text": {
+                    "text": "Utilisateurs / serveur web"
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "159ba6e9-84ac-43fb-9c97-5edcd9dad7ab",
+            "source": {
+              "x": 300,
+              "y": 30
+            },
+            "target": {
+              "x": 300,
+              "y": 520
+            },
+            "vertices": [
+              {
+                "x": 275,
+                "y": 275
+              }
+            ]
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "attrs": {
+              "line": {
+                "targetMarker": "",
+                "sourceMarker": ""
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 0,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Application / données",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Délimitations de confiance"
+                  },
+                  "labelText": {
+                    "text": "Application / données",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  },
+                  "text": {
+                    "text": "Application / données"
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "3f1e84e6-80e5-4ad0-bbbc-7ab16536ecaf",
+            "source": {
+              "x": 650,
+              "y": 30
+            },
+            "target": {
+              "x": 650,
+              "y": 520
+            },
+            "vertices": [
+              {
+                "x": 675,
+                "y": 275
+              }
+            ]
+          },
           {
             "position": {
               "x": 40,
@@ -802,50 +958,22 @@
                 "targetMarker": {
                   "name": "block"
                 },
-                "strokeDasharray": null,
                 "sourceMarker": {
                   "name": "block"
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
             "height": 100,
             "zIndex": 6,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "HTTP : connexion,\nrecherche, fiches",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
-                "position": 0.5
-              }
-            ],
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
               "name": "HTTP : connexion,\nrecherche, fiches",
               "description": "Formulaire de connexion (POST), recherche (?search=), consultation (?emp=, ?proj=) et pages HTML renvoyées.",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": true,
               "isBidirectional": true,
@@ -867,8 +995,40 @@
                   "id": "a11e8655-37ba-457f-bd3b-5b1553647144"
                 }
               ],
-              "isTrustBoundary": false
+              "trustBoundaryIds": []
             },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Flux de données"
+                  },
+                  "labelText": {
+                    "text": "HTTP : connexion,\nrecherche, fiches",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": 0.5
+              }
+            ],
             "id": "7d3fdc32-034b-42c0-9928-64cf9592dc71",
             "source": {
               "cell": "dcbb0bc5-decc-4286-bdc4-2c8817d89437"
@@ -885,28 +1045,37 @@
                 "targetMarker": {
                   "name": "block"
                 },
-                "strokeDasharray": null,
                 "sourceMarker": {
                   "name": "block"
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
             "height": 100,
             "zIndex": 7,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP : idem +\naffectation",
+              "description": "Mêmes échanges que l'employé, plus le formulaire d'affectation d'un employé à un projet (POST).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Flux de données"
+                  },
                   "labelText": {
                     "text": "HTTP : idem +\naffectation",
                     "textAnchor": "middle",
@@ -920,24 +1089,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "HTTP : idem +\naffectation",
-              "description": "Mêmes échanges que l'employé, plus le formulaire d'affectation d'un employé à un projet (POST).",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": false,
-              "isPublicNetwork": true,
-              "protocol": "HTTP",
-              "threats": [],
-              "isTrustBoundary": false
-            },
             "id": "512b49d8-519c-4f14-9a08-007e4ea366f7",
             "source": {
               "cell": "50613dc8-1c37-4ee2-a7ed-eb13178fe5bf"
@@ -954,28 +1118,37 @@
                 "targetMarker": {
                   "name": "block"
                 },
-                "strokeDasharray": null,
                 "sourceMarker": {
                   "name": "block"
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
             "height": 100,
             "zIndex": 8,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Requêtes SQL (PDO)",
+              "description": "Requêtes préparées PDO vers MySQL, en local (localhost).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "MySQL (TCP 3306)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Flux de données"
+                  },
                   "labelText": {
                     "text": "Requêtes SQL (PDO)",
                     "textAnchor": "middle",
@@ -989,24 +1162,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Requêtes SQL (PDO)",
-              "description": "Requêtes préparées PDO vers MySQL, en local (localhost).",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "MySQL (TCP 3306)",
-              "threats": [],
-              "isTrustBoundary": false
-            },
             "id": "b894cead-18ff-4c11-9565-0489822e15fd",
             "source": {
               "cell": "ea0a1a20-ef41-4b1d-91e1-989000ec5abf"
@@ -1029,19 +1197,28 @@
             "width": 200,
             "height": 100,
             "zIndex": 9,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Lecture des\nidentifiants",
+              "description": "index.php inclut config.php pour ouvrir la connexion PDO.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Fichier local",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Flux de données"
+                  },
                   "labelText": {
                     "text": "Lecture des\nidentifiants",
                     "textAnchor": "middle",
@@ -1055,24 +1232,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Lecture des\nidentifiants",
-              "description": "index.php inclut config.php pour ouvrir la connexion PDO.",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "Fichier local",
-              "threats": [],
-              "isTrustBoundary": false
-            },
             "id": "ca8765af-ce12-4a4c-bb9e-6ff654d8fe22",
             "source": {
               "cell": "a502e311-1291-47d6-a20b-a0917c481f7d"
@@ -1080,152 +1252,6 @@
             "target": {
               "cell": "ea0a1a20-ef41-4b1d-91e1-989000ec5abf"
             }
-          },
-          {
-            "shape": "trust-boundary-curve",
-            "attrs": {
-              "line": {
-                "targetMarker": "",
-                "sourceMarker": ""
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 0,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "Utilisateurs / serveur web",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  },
-                  "text": {
-                    "text": "Utilisateurs / serveur web"
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
-              }
-            ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Boundary",
-              "name": "Utilisateurs / serveur web",
-              "description": "",
-              "isTrustBoundary": true,
-              "hasOpenThreats": false
-            },
-            "id": "159ba6e9-84ac-43fb-9c97-5edcd9dad7ab",
-            "source": {
-              "x": 300,
-              "y": 30
-            },
-            "target": {
-              "x": 300,
-              "y": 520
-            },
-            "vertices": [
-              {
-                "x": 275,
-                "y": 275
-              }
-            ]
-          },
-          {
-            "shape": "trust-boundary-curve",
-            "attrs": {
-              "line": {
-                "targetMarker": "",
-                "sourceMarker": ""
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 0,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "Application / données",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  },
-                  "text": {
-                    "text": "Application / données"
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
-              }
-            ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Boundary",
-              "name": "Application / données",
-              "description": "",
-              "isTrustBoundary": true,
-              "hasOpenThreats": false
-            },
-            "id": "3f1e84e6-80e5-4ad0-bbbc-7ab16536ecaf",
-            "source": {
-              "x": 650,
-              "y": 30
-            },
-            "target": {
-              "x": 650,
-              "y": 520
-            },
-            "vertices": [
-              {
-                "x": 675,
-                "y": 275
-              }
-            ]
           }
         ]
       }
